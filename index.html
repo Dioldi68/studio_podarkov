@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Студия сюрпризов — Подарочные корзины, букеты и фотоподарки в Москве</title>
+  <meta name="description" content="Съедобные подарочные корзины от 2 500 ₽, индивидуальные букеты, боксы, фотокарточки и фотоленты в Москве. Доставка в любое время, ночная сборка из наличия, фото перед отправкой." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Студия сюрпризов — Подарки, которые хочется пробовать и хранить" />
+  <meta property="og:description" content="Съедобные корзины от 2 500 ₽, цветы, боксы и личные фотоленты с доставкой по Москве — даже ночью." />
+  <meta property="og:image" content="media/og-cover.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23160f0c'/%3E%3Crect x='14' y='26' width='36' height='26' rx='4' fill='none' stroke='%23e6ba73' stroke-width='3'/%3E%3Cpath d='M32 26v26M14 35h36' stroke='%23e6ba73' stroke-width='2.6'/%3E%3Cpath d='M32 26c-6-10-15-9-15-3s9 3 15 3c6 0 15 3 15-3s-9-7-15 3z' fill='%23b32b3b'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Поверхности */
+      --ss-bg: #110b08;
+      --ss-bg-deep: #0b0705;
+      --ss-loader-bg: #0c0806;
+      --ss-surface: rgba(24, 16, 12, 0.86);
+      --ss-surface-subtle: rgba(255, 248, 238, 0.045);
+      --ss-surface-hover: rgba(230, 186, 115, 0.16);
+      --ss-input-bg: rgba(11, 7, 5, 0.84);
+      --ss-select-opt-bg: #170f0c;
+      --ss-glass: rgba(18, 12, 9, 0.84);
+      --ss-glass-bar: rgba(14, 9, 7, 0.90);
+      --ss-glass-chip: rgba(18, 12, 9, 0.78);
+      --ss-header-solid: rgba(15, 10, 8, 0.92);
+      --ss-backdrop: rgba(8, 5, 4, 0.52);
+      --ss-sub-bg: rgba(12, 8, 6, 0.80);
+
+      /* Границы */
+      --ss-border: rgba(235, 194, 132, 0.24);
+      --ss-border-strong: rgba(235, 194, 132, 0.44);
+      --ss-rail: rgba(250, 244, 236, 0.24);
+      --ss-highlight-inset: rgba(255, 255, 255, 0.14);
+
+      /* Текст (весь текст проверен на WCAG AA >= 4.5:1) */
+      --ss-text: #faf4ec;
+      --ss-text-pure: #ffffff;
+      --ss-text-soft: rgba(250, 244, 236, 0.88);
+      --ss-muted: #c9b9a6;
+      --ss-placeholder: #ab9c8c;
+      --ss-tick-idle: rgba(250, 244, 236, 0.68);
+
+      /* Фирменные акценты (контраст белого текста на кнопках >= 5.7:1 и >= 7.0:1 в hover) */
+      --ss-gold: #e6ba73;
+      --ss-gold-bright: #f5d293;
+      --ss-accent: #b32b3b;
+      --ss-accent-hover: #962130;
+      --ss-accent-active: #7f1b28;
+      --ss-dot-rec: #d93848;
+      --ss-dot-live: #4ade80;
+
+      /* Статусы формы */
+      --ss-ok-bg: rgba(34, 197, 94, 0.14);
+      --ss-ok-border: rgba(74, 222, 128, 0.46);
+      --ss-ok-text: #c6f6d5;
+      --ss-err-bg: rgba(239, 68, 68, 0.16);
+      --ss-err-border: rgba(248, 113, 113, 0.54);
+      --ss-err-text: #fed7d7;
+
+      /* Бейджи мессенджеров */
+      --ss-tg-bg: rgba(42, 171, 238, 0.20);
+      --ss-tg-fg: #72ceff;
+      --ss-max-bg: rgba(139, 92, 246, 0.22);
+      --ss-max-fg: #cbbdff;
+      --ss-vk-bg: rgba(0, 119, 255, 0.22);
+      --ss-vk-fg: #7cbaff;
+      --ss-wa-bg: rgba(37, 211, 102, 0.18);
+      --ss-wa-fg: #73ed9f;
+
+      /* Нейтральные тени глубины (без цветных ореолов) */
+      --ss-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.55);
+      --ss-shadow-md: 0 10px 26px rgba(0, 0, 0, 0.48);
+      --ss-shadow-lg: 0 22px 54px rgba(0, 0, 0, 0.62);
+      --ss-shadow-drawer: -20px 0 56px rgba(0, 0, 0, 0.64);
+      --ss-text-shadow: 0 4px 24px rgba(0, 0, 0, 0.86), 0 1px 4px rgba(0, 0, 0, 0.92);
+
+      /* Фокус и браузерные поверхности */
+      --ss-focus-ring: 0 0 0 2px var(--ss-bg), 0 0 0 4px var(--ss-gold-bright);
+      --ss-selection-bg: rgba(230, 186, 115, 0.30);
+
+      /* Типографика */
+      --ss-font-display: "Sofia Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+      --ss-font-body: "Manrope", system-ui, -apple-system, sans-serif;
+      --ss-font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --vb: 0px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      background: var(--ss-bg);
+      color: var(--ss-text);
+      font-family: var(--ss-font-body);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      caret-color: var(--ss-gold-bright);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(230, 186, 115, 0.38) var(--ss-bg-deep);
+    }
+
+    html.ss-modal-open { overflow: hidden; }
+
+    body {
+      background: var(--ss-bg);
+      color: var(--ss-text);
+      overflow-x: clip;
+      min-height: 100vh;
+    }
+
+    ::selection {
+      background: var(--ss-selection-bg);
+      color: var(--ss-text-pure);
+    }
+
+    ::-webkit-scrollbar { width: 9px; height: 9px; }
+    ::-webkit-scrollbar-track { background: var(--ss-bg-deep); }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(230, 186, 115, 0.32);
+      border-radius: 999px;
+      border: 2px solid var(--ss-bg-deep);
+    }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(230, 186, 115, 0.56); }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+    :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+      outline: none;
+      box-shadow: var(--ss-focus-ring);
+      border-radius: 8px;
+    }
+
+    .ss-ico {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .ss-skip-link {
+      position: fixed;
+      top: -64px;
+      left: 16px;
+      z-index: 1000;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--ss-accent);
+      color: var(--ss-text-pure);
+      font-size: 14px;
+      font-weight: 700;
+      transition: top 0.2s ease;
+    }
+    .ss-skip-link:focus { top: 14px; }
+
+    /* =====================================================================
+       ЗАСТАВКА (Часть 8.1)
+       ===================================================================== */
+    .ss-loader {
+      position: fixed; inset: 0; z-index: 900; background: var(--ss-loader-bg);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      overflow: hidden; transition: opacity 0.65s ease;
+    }
+    .ss-loader.ss-loader--fade { opacity: 0; pointer-events: none; }
+    .ss-loader.ss-loader--gone { display: none; }
+    .ss-loader-brand {
+      position: absolute; top: clamp(28px, 8vh, 78px);
+      display: flex; align-items: center; gap: 12px; z-index: 3;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    }
+    .ss-loader-brand-name {
+      font-family: var(--ss-font-display); font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ss-text);
+    }
+    .ss-loader-frame {
+      position: relative; width: min(58vw, 580px); aspect-ratio: 16 / 9; z-index: 2;
+      transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1), height 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ss-loader-poster {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      filter: blur(26px) brightness(0.45); border-radius: 3px;
+    }
+    .ss-vf { position: absolute; width: 22px; height: 22px; border-color: var(--ss-gold); border-style: solid; pointer-events: none; transition: opacity 0.4s ease; }
+    .ss-vf--tl { top: -8px; left: -8px; border-width: 2px 0 0 2px; }
+    .ss-vf--tr { top: -8px; right: -8px; border-width: 2px 2px 0 0; }
+    .ss-vf--bl { bottom: -8px; left: -8px; border-width: 0 0 2px 2px; }
+    .ss-vf--br { bottom: -8px; right: -8px; border-width: 0 2px 2px 0; }
+    .ss-loader-rec {
+      position: absolute; top: 12px; right: 14px; display: flex; align-items: center; gap: 7px;
+      font-family: var(--ss-font-mono); font-size: 12px; letter-spacing: 0.14em; color: var(--ss-text);
+      font-variant-numeric: tabular-nums; opacity: 0; transition: opacity 0.25s ease;
+    }
+    .ss-loader-rec-dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--ss-dot-rec);
+      box-shadow: var(--ss-shadow-sm);
+    }
+    .ss-loader--ready .ss-loader-rec { opacity: 1; }
+    .ss-loader-hud {
+      position: absolute; bottom: clamp(28px, 10vh, 88px); width: min(58vw, 580px); z-index: 3;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    }
+    .ss-loader-bar-track { width: 100%; height: 2px; background: var(--ss-rail); overflow: hidden; margin-bottom: 10px; }
+    .ss-loader-bar-fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--ss-gold), var(--ss-accent)); }
+    .ss-loader-meta {
+      display: flex; justify-content: space-between;
+      font-family: var(--ss-font-mono); font-size: 12px; color: var(--ss-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .ss-loader.ss-loader--expand .ss-loader-frame { width: 100vw; height: 100vh; height: 100lvh; aspect-ratio: auto; }
+    .ss-loader.ss-loader--expand .ss-vf, .ss-loader.ss-loader--expand .ss-loader-rec { opacity: 0; }
+    .ss-loader.ss-loader--expand .ss-loader-brand { transform: translate(-34vw, -36vh) scale(0.68); opacity: 0; }
+    .ss-loader.ss-loader--expand .ss-loader-hud { transform: translateY(-76vh); opacity: 0; }
+
+    /* =====================================================================
+       ШАПКА И МЕНЮ-ТАЙМЛАЙН (7 сцен)
+       ===================================================================== */
+    .cam-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+      padding: 12px clamp(16px, 3vw, 36px) 8px;
+      background: linear-gradient(180deg, rgba(11, 7, 5, 0.84) 0%, rgba(11, 7, 5, 0.36) 72%, rgba(11, 7, 5, 0) 100%);
+      transition: background 0.35s ease, backdrop-filter 0.35s ease, border-color 0.35s ease;
+      border-bottom: 1px solid transparent;
+    }
+    .cam-header.cam-header--solid {
+      background: var(--ss-header-solid);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: var(--ss-border);
+    }
+    .cam-header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
+    .ss-logo { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; min-height: 44px; }
+    .ss-logo-mark { width: 34px; height: 34px; flex-shrink: 0; }
+    .ss-logo-text { display: flex; flex-direction: column; line-height: 1.05; }
+    .ss-logo-title { font-family: var(--ss-font-display); font-size: 21px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ss-text); }
+    .ss-logo-sub { font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ss-gold); margin-top: 2px; }
+    .cam-header-actions { display: flex; align-items: center; gap: 10px; }
+    .ss-pill-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 40px; padding: 8px 18px; border-radius: 999px;
+      font-size: 13.5px; font-weight: 600; border: 1px solid var(--ss-border-strong);
+      background: var(--ss-glass-chip); backdrop-filter: blur(10px); color: var(--ss-text);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .ss-pill-btn:hover { background: var(--ss-surface-hover); border-color: var(--ss-gold); }
+    .ss-pill-btn--primary {
+      background: var(--ss-accent); border-color: transparent; color: var(--ss-text-pure);
+      box-shadow: inset 0 1px 0 var(--ss-highlight-inset), var(--ss-shadow-sm);
+    }
+    .ss-pill-btn--primary:hover { background: var(--ss-accent-hover); border-color: transparent; }
+    .ss-pill-btn--primary:active { background: var(--ss-accent-active); }
+
+    .cam-timeline { position: relative; padding: 8px 0 0; cursor: pointer; user-select: none; touch-action: pan-y; }
+    .cam-tl-rail { position: relative; height: 2px; background: var(--ss-rail); border-radius: 2px; }
+    .cam-tl-progress { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; background: linear-gradient(90deg, var(--ss-gold), var(--ss-accent)); }
+    .cam-tl-head {
+      position: absolute; top: 50%; left: 0%; width: 11px; height: 11px; border-radius: 50%;
+      background: var(--ss-dot-rec); border: 2px solid var(--ss-text-pure);
+      box-shadow: var(--ss-shadow-sm);
+      transform: translate(-50%, -50%); pointer-events: none;
+    }
+    .cam-tl-ticks { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 2px; gap: 6px; }
+    .cam-tl-tick {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 30px; padding: 4px 2px;
+      font-size: 12.5px; font-weight: 500;
+      color: var(--ss-tick-idle); transition: color 0.2s ease; white-space: nowrap;
+    }
+    .cam-tl-tick:first-child { justify-content: flex-start; }
+    .cam-tl-tick:last-child { justify-content: flex-end; }
+    .cam-tl-tick:hover, .cam-tl-tick.is-active { color: var(--ss-gold-bright); font-weight: 700; }
+
+    .cam-mob-nav { display: none; position: relative; }
+    .cam-mob-scene-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      min-height: 44px; padding: 8px 14px; border-radius: 999px;
+      background: var(--ss-glass-chip); border: 1px solid var(--ss-border-strong);
+      backdrop-filter: blur(10px); font-size: 13px; font-weight: 600; color: var(--ss-text);
+      max-width: 158px; white-space: nowrap;
+    }
+    .cam-mob-scene-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cam-mob-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ss-dot-rec); flex-shrink: 0; }
+    .cam-mob-dropdown {
+      position: absolute; right: 0; top: calc(100% + 8px); width: 245px;
+      background: var(--ss-header-solid); backdrop-filter: blur(18px); border: 1px solid var(--ss-border-strong);
+      border-radius: 14px; padding: 6px; display: none; flex-direction: column; gap: 2px;
+      box-shadow: var(--ss-shadow-lg);
+    }
+    .cam-mob-dropdown.is-open { display: flex; }
+    .cam-mob-item {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 44px; padding: 10px 12px; border-radius: 9px;
+      font-size: 14px; color: var(--ss-text-soft);
+    }
+    .cam-mob-item:hover { background: var(--ss-surface-subtle); }
+    .cam-mob-item.is-active { background: var(--ss-surface-hover); color: var(--ss-gold-bright); font-weight: 700; }
+
+    /* =====================================================================
+       3D-ДВИЖОК ПРОЛЁТА (GPU СЛОИ + ОПТИЧЕСКОЕ РАСКРЫТИЕ + 3D БОКЕ + БЛИК)
+       ===================================================================== */
+    .cam-track { position: relative; height: 780vh; background: var(--ss-bg); }
+    .cam-stage {
+      position: sticky; top: 0; width: 100%; height: 100vh; height: 100lvh;
+      overflow: hidden; background: var(--ss-bg);
+    }
+    .cam-slides { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+    .cam-slide {
+      position: absolute; inset: -3%; width: 106%; height: 106%;
+      opacity: 0; visibility: hidden;
+      transform-origin: 55% 50%;
+    }
+    .cam-slide.is-shown {
+      visibility: visible;
+      will-change: transform, opacity, filter, clip-path;
+    }
+    .cam-slide img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: 50% 50%;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .cam-flare {
+      position: absolute; inset: -25%; z-index: 4; pointer-events: none;
+      opacity: 0; mix-blend-mode: screen;
+      background: radial-gradient(ellipse 52% 34% at 54% 50%, rgba(255, 206, 128, 0.50) 0%, rgba(214, 128, 62, 0.14) 44%, transparent 72%);
+    }
+
+    #camParticles {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      z-index: 5; pointer-events: none; mix-blend-mode: screen;
+    }
+
+    .cam-vignette {
+      position: absolute; inset: 0; z-index: 6; pointer-events: none;
+      background:
+        radial-gradient(ellipse 84% 78% at 58% 50%, transparent 45%, rgba(10, 6, 4, 0.58) 100%),
+        linear-gradient(90deg, rgba(10, 6, 4, 0.60) 0%, rgba(10, 6, 4, 0.24) 36%, transparent 58%);
+    }
+
+    .cam-mobile-scrim {
+      display: none; position: absolute; left: 0; right: 0; bottom: 0; height: 60%;
+      background: linear-gradient(0deg, rgba(10, 6, 4, 0.92) 0%, rgba(10, 6, 4, 0.64) 48%, rgba(10, 6, 4, 0) 100%);
+      z-index: 7; pointer-events: none;
+    }
+
+    /* Боковая плашка живых фото */
+    .cam-reel-tab {
+      position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 220;
+      display: flex; align-items: center; gap: 10px; padding: 11px 15px;
+      border-radius: 14px 0 0 14px; background: var(--ss-glass-chip); backdrop-filter: blur(14px);
+      border: 1px solid var(--ss-border-strong); border-right: none;
+      box-shadow: var(--ss-shadow-md);
+      transition: background 0.25s ease, padding-right 0.25s ease, transform 0.35s ease, opacity 0.3s ease;
+    }
+    .cam-reel-tab.is-hidden { opacity: 0; pointer-events: none; transform: translate(110%, -50%); }
+    .cam-reel-tab:hover { background: var(--ss-header-solid); padding-right: 20px; }
+    .cam-reel-thumb { width: 44px; height: 44px; border-radius: 9px; object-fit: cover; border: 1px solid var(--ss-border); }
+    .cam-reel-text { display: flex; flex-direction: column; text-align: left; line-height: 1.2; }
+    .cam-reel-kicker { font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ss-gold); }
+    .cam-reel-title { font-size: 13.5px; font-weight: 700; color: var(--ss-text); margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+    /* =====================================================================
+       ТИТРЫ СЦЕН + ИНТЕРАКТИВНАЯ ВИТРИНА НА 7-Й СЦЕНЕ
+       ===================================================================== */
+    .scn-layer { position: absolute; inset: 0; z-index: 10; pointer-events: none; overflow: hidden; }
+    .scn-card {
+      position: absolute; left: clamp(24px, 5.2vw, 80px); bottom: clamp(50px, 10vh, 114px);
+      max-width: min(540px, 47vw); opacity: 0; visibility: hidden; pointer-events: none;
+      transform-origin: 20% 70%;
+    }
+    .scn-card.is-visible {
+      visibility: visible; pointer-events: auto;
+      will-change: transform, opacity, filter;
+    }
+    .scn-title {
+      font-family: var(--ss-font-display); font-size: clamp(42px, 5.2vw, 74px); font-weight: 800;
+      line-height: 0.96; letter-spacing: -0.015em; color: var(--ss-text-pure);
+      text-wrap: balance;
+      text-shadow: var(--ss-text-shadow);
+      margin-bottom: 18px;
+    }
+    .scn-word { display: inline-block; white-space: nowrap; }
+    .scn-char { display: inline-block; opacity: 0; transform: translateY(10px); transition: opacity 0.26s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .scn-card.is-typed .scn-char { opacity: 1; transform: translateY(0); }
+    .scn-desc-wrap { margin-bottom: 20px; line-height: 1.66; max-width: 56ch; }
+    .scn-desc {
+      display: inline; font-size: clamp(16px, 1.3vw, 19px); font-weight: 500; color: var(--ss-text);
+      background: var(--ss-sub-bg); padding: 4px 10px; border-radius: 4px;
+      box-decoration-break: clone; -webkit-box-decoration-break: clone;
+    }
+    .scn-metrics { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .scn-flap {
+      display: inline-flex; flex-direction: column; background: var(--ss-glass-bar);
+      border: 1px solid var(--ss-border); border-radius: 10px; padding: 9px 14px; min-width: 118px;
+    }
+    .scn-flap-num {
+      font-family: var(--ss-font-mono); font-size: 19px; font-weight: 600;
+      color: var(--ss-gold-bright); white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+    .scn-flap-lbl { font-size: 12px; color: var(--ss-muted); margin-top: 3px; }
+    .scn-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+    .ss-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 46px; padding: 12px 22px; border-radius: 10px;
+      font-size: 15px; font-weight: 700;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+    }
+    .ss-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .ss-btn--primary {
+      background: var(--ss-accent); color: var(--ss-text-pure);
+      box-shadow: inset 0 1px 0 var(--ss-highlight-inset), var(--ss-shadow-md);
+    }
+    .ss-btn--primary:hover:not(:disabled) { background: var(--ss-accent-hover); transform: translateY(-1px); }
+    .ss-btn--primary:active:not(:disabled) { background: var(--ss-accent-active); transform: translateY(0); }
+    .ss-btn--ghost { background: var(--ss-glass-chip); border: 1px solid var(--ss-border-strong); color: var(--ss-text); backdrop-filter: blur(8px); }
+    .ss-btn--ghost:hover:not(:disabled) { background: var(--ss-surface-hover); border-color: var(--ss-gold); }
+
+    /* Живая витрина реальных корзин на 7-й сцене */
+    .scn-showcase {
+      position: absolute;
+      right: clamp(24px, 4.5vw, 68px);
+      top: 53%;
+      transform: translateY(-50%);
+      width: min(560px, 44vw);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      z-index: 11;
+    }
+    .scn-showcase.is-visible { visibility: visible; pointer-events: auto; will-change: transform, opacity; }
+    .scn-work-tile {
+      position: relative; border-radius: 13px; overflow: hidden;
+      background: var(--ss-surface);
+      border: 1px solid var(--ss-border-strong);
+      box-shadow: var(--ss-shadow-md);
+      text-align: left;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease;
+    }
+    .scn-work-tile:hover { transform: translateY(-5px) scale(1.02); border-color: var(--ss-gold-bright); }
+    .scn-work-tile img { width: 100%; aspect-ratio: 4 / 4.2; object-fit: cover; display: block; }
+    .scn-work-meta { padding: 8px 10px 9px; background: var(--ss-glass-bar); }
+    .scn-work-name { font-size: 13px; font-weight: 700; color: var(--ss-text-pure); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .scn-work-price { font-family: var(--ss-font-mono); font-size: 12px; color: var(--ss-gold-bright); margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+    .cam-scroll-hint {
+      position: absolute; right: clamp(20px, 4vw, 56px); bottom: clamp(24px, 5vh, 46px); z-index: 12;
+      display: flex; align-items: center; gap: 8px; font-family: var(--ss-font-mono); font-size: 12px;
+      letter-spacing: 0.10em; text-transform: uppercase; color: var(--ss-gold-bright);
+      background: var(--ss-sub-bg); padding: 9px 15px; border-radius: 999px; border: 1px solid var(--ss-border);
+      transition: opacity 0.4s ease; pointer-events: none;
+    }
+    .cam-scroll-hint.is-hidden { opacity: 0; }
+    .cam-scroll-arrow { display: inline-flex; animation: ssBounce 1.7s ease-in-out infinite; }
+    @keyframes ssBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+
+    /* =====================================================================
+       СТЕКЛЯННАЯ ПАНЕЛЬ (Часть 6)
+       ===================================================================== */
+    .ss-drawer-backdrop {
+      position: fixed; inset: 0; z-index: 500; background: var(--ss-backdrop);
+      opacity: 0; visibility: hidden; transition: opacity 0.32s ease, visibility 0.32s ease;
+    }
+    .ss-drawer-backdrop.is-open { opacity: 1; visibility: visible; }
+    .ss-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; z-index: 520; width: min(560px, 95vw);
+      background: var(--ss-glass); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border-left: 1px solid var(--ss-border-strong); box-shadow: var(--ss-shadow-drawer);
+      display: flex; flex-direction: column; transform: translateX(102%);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ss-drawer.is-open { transform: translateX(0); }
+    .ss-drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 26px 18px; border-bottom: 1px solid var(--ss-border); }
+    .ss-drawer-title { font-family: var(--ss-font-display); font-size: clamp(28px, 3.2vw, 38px); font-weight: 800; line-height: 1.04; color: var(--ss-text); }
+    .ss-drawer-close {
+      width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--ss-border);
+      background: var(--ss-surface-subtle); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .ss-drawer-close:hover { background: var(--ss-surface-hover); border-color: var(--ss-gold); }
+    .ss-drawer-body { flex: 1; overflow-y: auto; padding: 22px 26px 28px; font-size: 15.5px; line-height: 1.62; color: var(--ss-text-soft); }
+    .ss-drawer-body p { margin-bottom: 14px; max-width: 64ch; }
+    .ss-drawer-body h3 { font-family: var(--ss-font-display); font-size: 24px; color: var(--ss-gold-bright); margin: 24px 0 10px; }
+    .ss-drawer-list { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-bottom: 16px; }
+    .ss-drawer-list li { position: relative; padding-left: 18px; }
+    .ss-drawer-list li::before { content: "•"; position: absolute; left: 0; color: var(--ss-gold); font-weight: 700; }
+    .ss-drawer-foot {
+      padding: 16px 26px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--ss-border);
+      background: var(--ss-glass-bar); display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .ss-drawer-foot-note { font-size: 13px; color: var(--ss-muted); }
+
+    .ss-catalog-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 8px; }
+    .ss-cat-card {
+      background: var(--ss-surface-subtle); border: 1px solid var(--ss-border); border-radius: 14px;
+      overflow: hidden; display: grid; grid-template-columns: 148px 1fr; gap: 14px; align-items: stretch;
+    }
+    .ss-cat-img { width: 100%; height: 100%; min-height: 148px; object-fit: cover; display: block; }
+    .ss-cat-info { padding: 14px 14px 14px 0; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+    .ss-cat-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .ss-cat-name { font-family: var(--ss-font-display); font-size: 22px; font-weight: 700; color: var(--ss-text-pure); }
+    .ss-cat-price { font-family: var(--ss-font-mono); font-size: 16px; font-weight: 500; color: var(--ss-gold-bright); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .ss-cat-comp { font-size: 13.5px; line-height: 1.5; color: var(--ss-text-soft); }
+    .ss-cat-tag { display: inline-block; font-size: 12px; color: var(--ss-gold-bright); background: rgba(230, 186, 115, 0.13); border: 1px solid rgba(230, 186, 115, 0.28); border-radius: 6px; padding: 2px 8px; }
+    .ss-cat-order {
+      align-self: flex-start; min-height: 38px; padding: 8px 14px; border-radius: 8px;
+      font-size: 13.5px; font-weight: 700; background: var(--ss-accent); color: var(--ss-text-pure);
+      transition: background 0.2s ease;
+    }
+    .ss-cat-order:hover { background: var(--ss-accent-hover); }
+
+    /* =====================================================================
+       КОНТАКТЫ И ФОРМА (Часть 8.2 и 8.3)
+       ===================================================================== */
+    .ss-contacts {
+      position: relative; z-index: 20; scroll-margin-top: 0px;
+      background: radial-gradient(circle at 82% 18%, rgba(179, 43, 59, 0.14), transparent 46%),
+                  radial-gradient(circle at 12% 72%, rgba(230, 186, 115, 0.10), transparent 48%), var(--ss-bg-deep);
+      border-top: 1px solid var(--ss-border);
+      padding: clamp(114px, 14vh, 148px) clamp(18px, 5vw, 72px) 48px;
+    }
+    .ss-contacts-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.08fr; gap: clamp(28px, 5vw, 68px); align-items: start; }
+    .ss-contacts-title {
+      font-family: var(--ss-font-display); font-size: clamp(40px, 4.8vw, 64px); font-weight: 800;
+      line-height: 0.98; letter-spacing: -0.015em; color: var(--ss-text-pure);
+      text-wrap: balance; margin-bottom: 18px;
+    }
+    .ss-contacts-lead { font-size: 16.5px; line-height: 1.65; color: var(--ss-text-soft); margin-bottom: 28px; max-width: 52ch; }
+    .ss-info-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 28px; }
+    .ss-info-box { background: var(--ss-surface-subtle); border: 1px solid var(--ss-border); border-radius: 12px; padding: 14px 16px; }
+    .ss-info-box-title { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ss-gold); margin-bottom: 5px; }
+    .ss-info-box-val { font-size: 14.5px; color: var(--ss-text); line-height: 1.44; }
+    .ss-messengers-label { font-size: 13.5px; color: var(--ss-muted); margin-bottom: 12px; }
+    .ss-messengers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .ss-msg-btn {
+      display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 10px 14px;
+      border-radius: 11px; border: 1px solid var(--ss-border); background: var(--ss-surface-subtle);
+      font-size: 14.5px; font-weight: 600; color: var(--ss-text);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .ss-msg-btn:hover { border-color: var(--ss-gold); background: var(--ss-surface-hover); }
+    .ss-msg-badge { width: 30px; height: 30px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 800; flex-shrink: 0; }
+    .ss-msg-tg { background: var(--ss-tg-bg); color: var(--ss-tg-fg); }
+    .ss-msg-max { background: var(--ss-max-bg); color: var(--ss-max-fg); }
+    .ss-msg-vk { background: var(--ss-vk-bg); color: var(--ss-vk-fg); }
+    .ss-msg-wa { background: var(--ss-wa-bg); color: var(--ss-wa-fg); }
+    .ss-channel-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      min-height: 60px; padding: 14px 16px; border-radius: 12px;
+      background: linear-gradient(90deg, rgba(230, 186, 115, 0.12), rgba(179, 43, 59, 0.12));
+      border: 1px solid var(--ss-border-strong); margin-top: 12px;
+      transition: border-color 0.2s ease;
+    }
+    .ss-channel-card:hover { border-color: var(--ss-gold-bright); }
+    .ss-channel-title { font-size: 14.5px; font-weight: 700; color: var(--ss-text); }
+    .ss-channel-sub { font-size: 13px; color: var(--ss-muted); margin-top: 2px; }
+
+    .ss-form-card { background: var(--ss-surface); border: 1px solid var(--ss-border-strong); border-radius: 18px; padding: clamp(22px, 3vw, 34px); box-shadow: var(--ss-shadow-lg); }
+    .ss-form-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    .ss-form-title { font-family: var(--ss-font-display); font-size: 32px; font-weight: 700; color: var(--ss-text-pure); }
+    .ss-form-sla { font-size: 13.5px; color: var(--ss-gold-bright); display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+    .ss-sla-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ss-dot-live); }
+    .ss-field { margin-bottom: 14px; }
+    .ss-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .ss-label { display: block; font-size: 13.5px; font-weight: 600; color: var(--ss-text-soft); margin-bottom: 6px; }
+    .ss-input, .ss-select, .ss-textarea {
+      width: 100%; min-height: 46px; padding: 11px 14px; border-radius: 10px;
+      border: 1px solid var(--ss-border); background: var(--ss-input-bg);
+      color: var(--ss-text); font-family: var(--ss-font-body); font-size: 15px;
+      outline: none; transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .ss-input::placeholder, .ss-textarea::placeholder { color: var(--ss-placeholder); opacity: 1; }
+    .ss-input:focus, .ss-select:focus, .ss-textarea:focus { border-color: var(--ss-gold); }
+    .ss-input[aria-invalid="true"], .ss-textarea[aria-invalid="true"] { border-color: var(--ss-err-border); }
+    .ss-select option { background: var(--ss-select-opt-bg); color: var(--ss-text); }
+    .ss-textarea { resize: vertical; min-height: 88px; }
+    .ss-hp { position: absolute !important; left: -9999px !important; width: 1px !important; height: 1px !important; opacity: 0 !important; pointer-events: none !important; }
+    .ss-consent {
+      display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding: 6px 0;
+      margin: 10px 0 16px; font-size: 13.5px; line-height: 1.5; color: var(--ss-muted); cursor: pointer;
+    }
+    .ss-consent input { margin-top: 2px; accent-color: var(--ss-accent); width: 20px; height: 20px; flex-shrink: 0; }
+    .ss-link-inline {
+      color: var(--ss-gold-bright); text-decoration: underline;
+      text-decoration-thickness: 1px; text-underline-offset: 4px;
+    }
+    .ss-form-submit { width: 100%; min-height: 50px; padding: 14px 22px; font-size: 16px; }
+    .ss-form-status { margin-top: 14px; padding: 12px 14px; border-radius: 10px; font-size: 14px; line-height: 1.5; display: none; }
+    .ss-form-status.is-ok { display: block; background: var(--ss-ok-bg); border: 1px solid var(--ss-ok-border); color: var(--ss-ok-text); }
+    .ss-form-status.is-err { display: block; background: var(--ss-err-bg); border: 1px solid var(--ss-err-border); color: var(--ss-err-text); }
+
+    .ss-footer {
+      max-width: 1180px; margin: 56px auto 0; padding-top: 26px; border-top: 1px solid var(--ss-border);
+      display: flex; flex-direction: column; gap: 12px; font-size: 13px; line-height: 1.62; color: var(--ss-muted);
+    }
+    .ss-footer-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .ss-footer-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+    .ss-footer-links button,
+    .ss-footer-links a {
+      min-height: 44px; display: inline-flex; align-items: center;
+      text-underline-offset: 4px; transition: color 0.2s ease;
+    }
+    .ss-footer-links button:hover, .ss-footer-links a:hover { color: var(--ss-gold-bright); text-decoration: underline; }
+    .ss-footer-legal { max-width: 72ch; }
+
+    @media (max-width: 860px) {
+      .cam-timeline, .cam-header-actions .ss-pill-btn--catalog, .cam-header-actions .ss-pill-btn--primary, .cam-reel-tab { display: none; }
+      .cam-mob-nav { display: block; }
+      .cam-header { padding: 8px 14px; }
+      .cam-header-row { margin-bottom: 0; }
+      .ss-logo-title { font-size: 17px; }
+      .ss-logo-sub { font-size: 11px; letter-spacing: 0.08em; }
+      .ss-logo-mark { width: 30px; height: 30px; }
+      .cam-mobile-scrim { display: block; }
+      .scn-card { left: 16px; right: 16px; max-width: none; bottom: calc(var(--vb) + 26px + env(safe-area-inset-bottom)); transform: none !important; filter: none !important; }
+      .scn-title { font-size: clamp(34px, 8.8vw, 44px); margin-bottom: 12px; }
+      .scn-desc { font-size: 16px; line-height: 1.5; }
+      .scn-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(98px, 1fr)); gap: 7px; margin-bottom: 14px; }
+      .scn-flap { padding: 7px 9px; min-width: 0; }
+      .scn-flap-num { font-size: 14px; }
+      .scn-flap-lbl { font-size: 11.5px; }
+      .ss-btn { min-height: 46px; padding: 11px 16px; font-size: 14.5px; }
+      .cam-scroll-hint { display: none; }
+      .scn-showcase {
+        left: 14px; right: 14px; top: 72px; width: auto; transform: none !important;
+        display: flex; overflow-x: auto; gap: 10px; padding-bottom: 6px;
+        scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+      }
+      .scn-work-tile { flex: 0 0 136px; scroll-snap-align: start; }
+      .ss-loader-frame, .ss-loader-hud { width: 82vw; }
+      .ss-contacts-grid, .ss-info-pills, .ss-field-row, .ss-messengers, .ss-cat-card { grid-template-columns: 1fr; }
+      .ss-cat-img { height: 200px; }
+      .ss-cat-info { padding: 0 14px 14px; }
+      .ss-drawer { width: 100vw; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scn-char { opacity: 1 !important; transform: none !important; transition: opacity 0.25s ease !important; }
+      .cam-scroll-arrow { animation: none; }
+      .cam-slide { transition: opacity 0.35s ease; }
+      .ss-drawer { transition: opacity 0.25s ease; }
+    }
+  </style>
+</head>
+<body>
+  <a class="ss-skip-link" href="#contacts">Перейти к форме заявки</a>
+
+  <!-- ЗАСТАВКА -->
+  <div class="ss-loader" id="ssLoader" aria-hidden="false">
+    <div class="ss-loader-brand">
+      <svg class="ss-logo-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect x="4" y="4" width="56" height="56" rx="14" stroke="#e6ba73" stroke-width="2" fill="rgba(22,15,12,0.85)" />
+        <rect x="16" y="27" width="32" height="23" rx="3.5" stroke="#e6ba73" stroke-width="2.5" />
+        <path d="M32 27v23M16 35h32" stroke="#e6ba73" stroke-width="2.2" />
+        <path d="M32 27c-5.5-9.5-14-8.5-14-2.8 0 5.5 8.5 2.8 14 2.8 5.5 0 14 2.7 14-2.8 0-5.7-8.5-6.7-14 2.8z" fill="#b32b3b" />
+      </svg>
+      <span class="ss-loader-brand-name">Студия сюрпризов</span>
+    </div>
+    <div class="ss-loader-frame">
+      <span class="ss-vf ss-vf--tl"></span><span class="ss-vf ss-vf--tr"></span>
+      <span class="ss-vf ss-vf--bl"></span><span class="ss-vf ss-vf--br"></span>
+      <img class="ss-loader-poster" id="ssLoaderPoster" src="media/scenes/scene_01.webp" alt="" />
+      <div class="ss-loader-rec"><span class="ss-loader-rec-dot"></span>REC</div>
+    </div>
+    <div class="ss-loader-hud">
+      <div class="ss-loader-bar-track"><div class="ss-loader-bar-fill" id="ssLoaderFill"></div></div>
+      <div class="ss-loader-meta"><span id="ssLoaderTc">00:00:00:00</span><span id="ssLoaderPct">0%</span></div>
+    </div>
+  </div>
+
+  <!-- ШАПКА И ТАЙМЛАЙН -->
+  <header class="cam-header" id="camHeader">
+    <div class="cam-header-row">
+      <a href="#top" class="ss-logo" id="ssLogoLink" aria-label="Студия сюрпризов — в начало">
+        <svg class="ss-logo-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="58" height="58" rx="14" stroke="#e6ba73" stroke-width="2" fill="rgba(22,15,12,0.78)" />
+          <rect x="16" y="27" width="32" height="23" rx="3.5" stroke="#e6ba73" stroke-width="2.5" />
+          <path d="M32 27v23M16 35h32" stroke="#e6ba73" stroke-width="2.2" />
+          <path d="M32 27c-5.5-9.5-14-8.5-14-2.8 0 5.5 8.5 2.8 14 2.8 5.5 0 14 2.7 14-2.8 0-5.7-8.5-6.7-14 2.8z" fill="#b32b3b" />
+        </svg>
+        <span class="ss-logo-text">
+          <span class="ss-logo-title">Студия сюрпризов</span>
+          <span class="ss-logo-sub">Москва · Подарки и цветы</span>
+        </span>
+      </a>
+      <div class="cam-header-actions">
+        <button type="button" class="ss-pill-btn ss-pill-btn--catalog" data-open-modal="gallery">Каталог и цены</button>
+        <div class="cam-mob-nav" id="camMobNav">
+          <button type="button" class="cam-mob-scene-btn" id="camMobBtn" aria-expanded="false" aria-haspopup="menu" aria-controls="camMobDropdown">
+            <span class="cam-mob-dot" aria-hidden="true"></span>
+            <span class="cam-mob-scene-label" id="camMobLabel">Начало</span>
+            <svg class="ss-ico" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.5 7.5 10 12l4.5-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="cam-mob-dropdown" id="camMobDropdown" role="menu"></div>
+        </div>
+        <button type="button" class="ss-pill-btn ss-pill-btn--primary" data-scroll-lead="Съедобная подарочная корзина">Оставить заявку</button>
+      </div>
+    </div>
+    <nav class="cam-timeline" id="camTimeline" aria-label="Навигация по сценам пролёта">
+      <div class="cam-tl-rail">
+        <div class="cam-tl-progress" id="camTlProgress"></div>
+        <div class="cam-tl-head" id="camTlHead"></div>
+      </div>
+      <div class="cam-tl-ticks" id="camTlTicks"></div>
+    </nav>
+  </header>
+
+  <button type="button" class="cam-reel-tab" id="camReelTab" data-open-modal="gallery" aria-label="Открыть живые фото корзин и цены">
+    <img class="cam-reel-thumb" id="camReelThumb" src="media/photos/basket_cheese.webp" alt="Сырная подарочная корзина" />
+    <span class="cam-reel-text">
+      <span class="cam-reel-kicker">Живые фото</span>
+      <span class="cam-reel-title">Корзины от 2 500 ₽</span>
+    </span>
+  </button>
+
+  <main id="top">
+    <section class="cam-track" id="camTrack" aria-label="Виртуальный пролёт по мастерской Студия сюрпризов">
+      <div class="cam-stage" id="camStage">
+        <div class="cam-slides" id="camSlides"></div>
+        <div class="cam-flare" id="camFlare" aria-hidden="true"></div>
+        <canvas id="camParticles" aria-hidden="true"></canvas>
+        <div class="cam-vignette" aria-hidden="true"></div>
+        <div class="cam-mobile-scrim" aria-hidden="true"></div>
+
+        <div class="scn-layer" id="scnLayer"></div>
+        <div class="scn-showcase" id="scnShowcase" aria-label="Реальные работы студии"></div>
+
+        <div class="cam-scroll-hint" id="camScrollHint" aria-hidden="true">
+          <span>Листайте вниз</span>
+          <span class="cam-scroll-arrow">
+            <svg class="ss-ico" viewBox="0 0 20 20" fill="none"><path d="M10 4v12m0 0-4.5-4.5M10 16l4.5-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="ss-contacts" id="contacts" aria-labelledby="contactsHeading">
+      <div class="ss-contacts-grid">
+        <div>
+          <h2 class="ss-contacts-title" id="contactsHeading">Соберём сюрприз под вашего человека</h2>
+          <p class="ss-contacts-lead">
+            Просто напишите, кому подарок, какой повод и примерный бюджет. Предложим варианты состава,
+            заменим любой продукт, добавим цветы или фотоленту и пришлём фото готовой корзины перед отправкой.
+          </p>
+          <div class="ss-info-pills">
+            <div class="ss-info-box"><div class="ss-info-box-title">Сроки и ночная сборка</div><div class="ss-info-box-val">Ко времени и срочно. Ночью собираем из того, что есть в наличии.</div></div>
+            <div class="ss-info-box"><div class="ss-info-box-title">География</div><div class="ss-info-box-val">Только Москва: курьерская доставка до двери и самовывоз.</div></div>
+            <div class="ss-info-box"><div class="ss-info-box-title">Гибкий состав</div><div class="ss-info-box-val">Меняем наполнение, цвет лент и упаковку под ваши пожелания.</div></div>
+            <div class="ss-info-box"><div class="ss-info-box-title">Фото-контроль</div><div class="ss-info-box-val">Показываем готовую корзину на фото до передачи курьеру.</div></div>
+          </div>
+          <div class="ss-messengers-label">Или напишите сразу в удобный мессенджер:</div>
+          <div class="ss-messengers" id="ssMessengers"></div>
+          <a class="ss-channel-card" href="https://t.me/surprise_studio_moscow" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="ss-channel-title">Наш Telegram-канал @surprise_studio_moscow</div>
+              <div class="ss-channel-sub">Новые сборки, сезонные идеи и живые фото каждый день</div>
+            </div>
+            <svg class="ss-ico" viewBox="0 0 20 20" fill="none" aria-hidden="true" style="width:20px;height:20px;color:var(--ss-gold-bright)"><path d="M6 14 14 6m0 0H7.5M14 6v6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <div class="ss-form-card">
+          <div class="ss-form-head">
+            <h3 class="ss-form-title">Оставить заявку</h3>
+            <span class="ss-form-sla"><span class="ss-sla-dot" aria-hidden="true"></span>Ответим за 15 минут</span>
+          </div>
+          <form id="ssLeadForm" novalidate>
+            <input class="ss-hp" type="text" name="nick" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div class="ss-field-row">
+              <div class="ss-field"><label class="ss-label" for="fName">Ваше имя *</label><input class="ss-input" id="fName" name="name" type="text" autocomplete="name" placeholder="Например, Анна" required /></div>
+              <div class="ss-field"><label class="ss-label" for="fContact">Телефон, Telegram или MAX *</label><input class="ss-input" id="fContact" name="contact" type="text" autocomplete="tel" placeholder="+7 999 ... или @username" required /></div>
+            </div>
+            <div class="ss-field-row">
+              <div class="ss-field">
+                <label class="ss-label" for="fService">Что нужно собрать</label>
+                <select class="ss-select" id="fService" name="service">
+                  <option value="Съедобная подарочная корзина">Съедобная подарочная корзина</option>
+                  <option value="Корзина + индивидуальный букет">Корзина + индивидуальный букет</option>
+                  <option value="Индивидуальный букет / цветы">Индивидуальный букет / цветы</option>
+                  <option value="Подарочный набор в коробке / упаковке">Подарочный набор в коробке / упаковке</option>
+                  <option value="Фотокарточки / коллаж / фотолента">Фотокарточки / коллаж / фотолента</option>
+                  <option value="Срочный / ночной заказ из наличия">Срочный / ночной заказ из наличия</option>
+                  <option value="Индивидуальная сборка (подскажите идею)">Индивидуальная сборка (подскажите идею)</option>
+                </select>
+              </div>
+              <div class="ss-field"><label class="ss-label" for="fOccasion">Повод и примерный бюджет</label><input class="ss-input" id="fOccasion" name="occasion" type="text" placeholder="День рождения, до 5 500 ₽" /></div>
+            </div>
+            <div class="ss-field"><label class="ss-label" for="fComment">Пожелания по составу, дате или доставке</label><textarea class="ss-textarea" id="fComment" name="comment" placeholder="Например: сырная корзина + белые розы + фотолента, доставка завтра к 19:00"></textarea></div>
+            <label class="ss-consent">
+              <input type="checkbox" id="fConsent" name="consent" required />
+              <span>Согласен(на) на обработку персональных данных в соответствии с <button type="button" class="ss-link-inline" data-open-modal="privacy">Политикой конфиденциальности</button> (152-ФЗ).</span>
+            </label>
+            <button type="submit" class="ss-btn ss-btn--primary ss-form-submit" id="ssFormSubmit">Отправить заявку</button>
+            <div class="ss-form-status" id="ssFormStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+
+      <footer class="ss-footer">
+        <div class="ss-footer-top">
+          <div>© 2026 Студия сюрпризов · Москва</div>
+          <div class="ss-footer-links">
+            <button type="button" data-open-modal="gallery">Каталог и цены</button>
+            <button type="button" data-open-modal="night">Доставка и ночная сборка</button>
+            <button type="button" data-open-modal="privacy">Политика конфиденциальности (152-ФЗ)</button>
+            <a href="https://t.me/surprise_studio_moscow" target="_blank" rel="noopener noreferrer">Telegram-канал</a>
+          </div>
+        </div>
+        <p class="ss-footer-legal">Студия сюрпризов не осуществляет дистанционную продажу алкогольной и спиртосодержащей продукции (171-ФЗ). Все напитки в подарочных корзинах и наборах являются безалкогольными (0,0%). Индивидуальная комплектация под ваш напиток возможна при самовывозе.</p>
+        <p class="ss-footer-legal">* WhatsApp принадлежит компании Meta Platforms Inc., деятельность которой признана экстремистской и запрещена на территории Российской Федерации.</p>
+      </footer>
+    </section>
+  </main>
+
+  <div class="ss-drawer-backdrop" id="ssDrawerBackdrop" aria-hidden="true"></div>
+  <aside class="ss-drawer" id="ssDrawer" role="dialog" aria-modal="true" aria-labelledby="ssDrawerTitle" aria-hidden="true" inert>
+    <div class="ss-drawer-head">
+      <h2 class="ss-drawer-title" id="ssDrawerTitle">Услуга</h2>
+      <button type="button" class="ss-drawer-close" id="ssDrawerClose" aria-label="Закрыть окно">
+        <svg class="ss-ico" viewBox="0 0 20 20" fill="none" aria-hidden="true" style="width:20px;height:20px"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="ss-drawer-body" id="ssDrawerBody"></div>
+    <div class="ss-drawer-foot" id="ssDrawerFoot">
+      <div class="ss-drawer-foot-note">Ответим за 15 минут · Покажем фото готовой сборки</div>
+      <button type="button" class="ss-btn ss-btn--primary" id="ssDrawerCta">Оставить заявку</button>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* INLINE_MEDIA_HOOK */
+      const MEDIA_MAP = {
+        scenes: [
+          "media/scenes/scene_01.webp",
+          "media/scenes/scene_02.webp",
+          "media/scenes/scene_03.webp",
+          "media/scenes/scene_04.webp",
+          "media/scenes/scene_05.webp",
+          "media/scenes/scene_06.webp",
+          "media/scenes/scene_07.webp"
+        ],
+        photos: {
+          basket_cheese: "media/photos/basket_cheese.webp",
+          basket_meat: "media/photos/basket_meat.webp",
+          basket_sweet: "media/photos/basket_sweet.webp",
+          basket_mothers_day: "media/photos/basket_mothers_day.webp",
+          basket_kids_mini: "media/photos/basket_kids_mini.webp",
+          basket_kids_ny: "media/photos/basket_kids_ny.webp",
+          studio_baskets: "media/photos/studio_baskets.webp",
+          studio_boxes: "media/photos/studio_boxes.webp"
+        },
+        demoForm: false
+      };
+
+      const CONTACTS_CONFIG = [
+        { name: "Telegram", badge: "TG", cls: "ss-msg-tg", href: "https://t.me/surprise_studio_moscow", note: "Канал и заказы" },
+        { name: "MAX", badge: "MX", cls: "ss-msg-max", href: "https://max.ru/", note: "Быстрый ответ" },
+        { name: "ВКонтакте", badge: "VK", cls: "ss-msg-vk", href: "https://vk.com/", note: "Сообщения" },
+        { name: "WhatsApp*", badge: "WA", cls: "ss-msg-wa", href: "https://wa.me/", note: "Чат со студией" }
+      ];
+
+      const CATALOG = [
+        { name: "Корзина «Сырная»", price: "5 500 ₽", tag: "Хит продаж", imgKey: "basket_cheese", comp: "Сыр Маэстро Батиста (2 шт.), Бри и Камамбер Президент, Скаморца, Перлини копчёный, медовое суфле Медолюбов, 2 фруктовые горчицы для сыра, миндаль и грецкий орех." },
+        { name: "Корзина «Мясная»", price: "5 500 ₽", tag: "Мужчинам и гурманам", imgKey: "basket_meat", comp: "Фуэт экстра с перцем (2 шт.), Прошутто Кортадор нарезка (2 шт.), колбаски Копчолли (2 шт.), оливки Лос Курадо (2 вида), чай Basilur, шоколад Ritter Sport с лесным орехом (2 шт.)." },
+        { name: "Корзина «Сладкая»", price: "5 500 ₽", tag: "К чаю и празднику", imgKey: "basket_sweet", comp: "Вафельные трубочки Caprice, карамельное печенье, шоколад Ritter Sport (2 шт.), мини-печенье Lazzaroni, вафли Lago, чай Basilur, медовое суфле Медолюбов." },
+        { name: "Корзина «День матери»", price: "4 000 ₽", tag: "Маме и близким", imgKey: "basket_mothers_day", comp: "Кофе Egoiste, конфеты «Москва», «Птичье молоко», зефир «Вдохновение», открытка-чай Richard, белая плетёная корзина с атласными лентами." },
+        { name: "Детский ящик «Новогодний»", price: "2 500 ₽", tag: "Праздничный", imgKey: "basket_kids_ny", comp: "Kinder Bueno, Kinder Tronky (2 шт.), Kinder Maxi, Kinder Сюрприз, Milky Way (2 шт.), зимний декор в уютном деревянном ящике с канатной ручкой." },
+        { name: "Детская корзина «Мини»", price: "2 500 ₽", tag: "Детям", imgKey: "basket_kids_mini", comp: "Kinder Bueno, Kinder Tronky (2 шт.), Kinder Maxi (3 шт.), Kinder Сюрприз, сладкая вата Chupa Chups, M&M's, Milky Way (3 шт.)." },
+        { name: "Крафтовый ящик (0% напитки)", price: "от 3 500 ₽", tag: "Безалкогольный 0%", imgKey: "studio_baskets", comp: "3 крафтовых безалкогольных напитка 0,0% (или сборка под ваш напиток при самовывозе), отборные фисташки, острый Pringles, сыр-косичка, хрустящие снеки." },
+        { name: "Корзина «Новогодняя» (0%)", price: "от 2 500 ₽", tag: "На праздник", imgKey: "studio_boxes", comp: "Безалкогольное игристое 0,0%, премиальный шоколад, ароматный чай в мешочках, праздничное оформление." }
+      ];
+
+      const SCENES = [
+        {
+          id: "intro", label: "Начало",
+          title: "Подарки, которые хочется пробовать и хранить",
+          desc: "Собираем съедобные корзины от 2 500 ₽, индивидуальные букеты и личные фотоленты. Доставляем по Москве в любое время — даже ночью.",
+          metrics: [
+            { num: "от 2 500 ₽", raw: 2500, prefix: "от ", suffix: " ₽", lbl: "съедобные корзины" },
+            { num: "24/7", raw: 24, prefix: "", suffix: "/7", lbl: "ночная сборка" },
+            { num: "15 мин", raw: 15, prefix: "", suffix: " мин", lbl: "время ответа" }
+          ],
+          focusX: 60, driftDir: 1,
+          buttons: [
+            { text: "Оставить заявку", primary: true, action: "lead", service: "Съедобная подарочная корзина" },
+            { text: "Смотреть корзины", primary: false, action: "modal", modal: "gallery" }
+          ]
+        },
+        {
+          id: "baskets", label: "Корзины",
+          title: "Съедобные корзины под любой вкус",
+          desc: "Сырные, мясные, сладкие, детские и с косметикой. Меняем любой ингредиент в составе под предпочтения получателя и ваш бюджет.",
+          metrics: [
+            { num: "5 500 ₽", raw: 5500, prefix: "", suffix: " ₽", lbl: "сырная / мясная / сладкая" },
+            { num: "100%", raw: 100, prefix: "", suffix: "%", lbl: "гибкая замена состава" }
+          ],
+          focusX: 62, driftDir: -1,
+          buttons: [{ text: "Выбрать корзину", primary: true, action: "modal", modal: "baskets" }]
+        },
+        {
+          id: "flowers", label: "Цветы",
+          title: "Цветы под характер получателя",
+          desc: "Соберём живой букет отдельно или в идеальной паре к съедобной корзине — свежая закупка, без конвейерных шаблонов.",
+          focusX: 66, driftDir: 1,
+          buttons: [{ text: "Подробнее о цветах", primary: true, action: "modal", modal: "flowers" }]
+        },
+        {
+          id: "boxes", label: "Боксы",
+          title: "Наборы в коробках и упаковке",
+          desc: "Элегантные подарочные боксы со сладостями, свечами, орехами или косметикой. Бумага тишью, сургуч и атласные ленты уже внутри.",
+          focusX: 54, driftDir: -1,
+          buttons: [{ text: "Подробнее о наборах", primary: true, action: "modal", modal: "boxes" }]
+        },
+        {
+          id: "photos", label: "Фотодекор",
+          title: "Фотокарточки, коллажи и ленты",
+          desc: "Вплетаем ваши совместные фотографии прямо в подарок — полароидная фотолента или коллаж остаются на память навсегда.",
+          focusX: 64, driftDir: 1,
+          buttons: [{ text: "Подробнее о фотодекоре", primary: true, action: "modal", modal: "photos" }]
+        },
+        {
+          id: "night", label: "Ночью 24/7",
+          title: "Соберём на любое время — даже ночью",
+          desc: "Вспомнили о празднике вечером? Ночью оперативно соберём стильную корзину из того, что есть в наличии, с доставкой по Москве или самовывозом.",
+          focusX: 68, driftDir: -1,
+          buttons: [{ text: "Условия доставки и сроков", primary: true, action: "modal", modal: "night" }]
+        },
+        {
+          id: "gallery", label: "Работы",
+          title: "Честные цены и живой контроль",
+          desc: "От 2 500 до 5 500 ₽ — заметно доступнее типовых московских магазинов. Согласуем состав и пришлём фото готовой корзины до курьера.",
+          focusX: 50, driftDir: 1, isShowcase: true,
+          buttons: [
+            { text: "Перейти к заявке", primary: true, action: "lead", service: "Индивидуальная сборка (подскажите идею)" },
+            { text: "Весь каталог (8)", primary: false, action: "modal", modal: "gallery" }
+          ]
+        }
+      ];
+
+      function renderCatalogCards(items) {
+        return `<div class="ss-catalog-grid">${items.map((it) => `
+          <div class="ss-cat-card">
+            <img class="ss-cat-img" src="${MEDIA_MAP.photos[it.imgKey] || ""}" alt="${it.name}" loading="lazy" />
+            <div class="ss-cat-info">
+              <div>
+                <div class="ss-cat-top"><div class="ss-cat-name">${it.name}</div><div class="ss-cat-price">${it.price}</div></div>
+                <div style="margin:5px 0 7px"><span class="ss-cat-tag">${it.tag}</span></div>
+                <div class="ss-cat-comp">${it.comp}</div>
+              </div>
+              <button type="button" class="ss-cat-order" data-pick-service="${it.name} (${it.price})">Заказать или изменить состав</button>
+            </div>
+          </div>`).join("")}</div>`;
+      }
+
+      const MODALS = {
+        baskets: {
+          title: "Съедобные и подарочные корзины", service: "Съедобная подарочная корзина",
+          html: () => `<p>Собираем корзины на любой праздник и для любого получателя: маме, мужу, коллеге, руководителю, ребёнку или второй половинке. Любой продукт можно заменить по вашим пожеланиям и наличию.</p><h3>Популярные готовые составы</h3>${renderCatalogCards(CATALOG.slice(0, 6))}`
+        },
+        flowers: {
+          title: "Цветы и букеты под заказ", service: "Индивидуальный букет / цветы",
+          html: () => `<p>Не держим витрину из одинаковых букетов — собираем свежие цветы строго под ваш запрос, характер получателя и бюджет.</p><h3>Два формата</h3><ul class="ss-drawer-list"><li><strong>В паре к корзине</strong> — в единой гамме и лентах.</li><li><strong>Отдельный авторский букет</strong> — монобукеты, сборные композиции, цветы в корзине или коробке.</li><li>Можно добавить открытку с вашим текстом и памятные фотокарточки.</li></ul>`
+        },
+        boxes: {
+          title: "Подарочные наборы в коробках и упаковке", service: "Подарочный набор в коробке / упаковке",
+          html: () => `<p>Компактный и статусный формат — дизайнерские коробки, деревянные ящики или стильная крафтовая упаковка.</p><ul class="ss-drawer-list"><li>Сладости, мёд-суфле, орехи, кофе, чай или уходовая косметика.</li><li>Тишью, атласные ленты, сургучная печать и открытка уже внутри.</li><li>Фото готового бокса перед передачей курьеру.</li></ul>`
+        },
+        photos: {
+          title: "Фотокарточки, коллажи и ленты с фото", service: "Фотокарточки / коллаж / фотолента",
+          html: () => `<p>Вкусную корзину съедят за вечер — а личные воспоминания останутся на годы. Дополняем любой подарок печатными фотоисториями.</p><ul class="ss-drawer-list"><li><strong>Фотокарточки (полароидный стиль)</strong> с вашими подписями и датами.</li><li><strong>Лента с фотографиями и фотокарточками</strong> — эффектная гирлянда-сюрприз.</li><li><strong>Коллаж с фотографиями</strong> из ваших любимых кадров.</li></ul>`
+        },
+        night: {
+          title: "Сроки, доставка и ночная сборка", service: "Срочный / ночной заказ из наличия",
+          html: () => `<p>Работаем только по <strong>Москве</strong> — курьерская доставка до двери и самовывоз.</p><ul class="ss-drawer-list"><li><strong>Плановый заказ:</strong> на любую дату и время, свежая закупка под ваш состав.</li><li><strong>Ночные заказы:</strong> собираем <strong>из того, что есть в наличии в мастерской</strong>, и сразу присылаем фото готового подарка.</li><li><strong>Фото-контроль:</strong> показываем готовую сборку до передачи курьеру.</li></ul>`
+        },
+        gallery: {
+          title: "Наши корзины и цены", service: "Съедобная подарочная корзина",
+          html: () => `<p>Все цены реальные и прозрачные. Любую корзину можно повторить, дополнить цветами/фотокарточками или изменить состав под ваш бюджет.</p>${renderCatalogCards(CATALOG)}`
+        },
+        privacy: {
+          title: "Политика конфиденциальности (152-ФЗ)", service: null,
+          html: () => `<p>Порядок обработки персональных данных пользователей сайта «Студия сюрпризов» в соответствии с 152-ФЗ РФ.</p><h3>1. Оператор персональных данных</h3><!-- ПОЛИТИКА_РЕКВИЗИТЫ --><ul class="ss-drawer-list"><li>Наименование / ФИО: <em>[Указать ИП / ООО перед выкладкой на домен]</em></li><li>ИНН / ОГРНИП: <em>[Указать реквизиты]</em></li><li>Адрес и e-mail: <em>[Указать адрес в Москве и e-mail]</em></li></ul><h3>2. Цель обработки</h3><p>Обработка вашей заявки, согласование состава подарка и доставка по Москве.</p>`
+        }
+      };
+
+      const isMobile = () => window.innerWidth <= 860;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      document.getElementById("ssLoaderPoster").src = MEDIA_MAP.scenes[0];
+      document.getElementById("camReelThumb").src = MEDIA_MAP.photos.basket_cheese;
+
+      document.getElementById("ssMessengers").innerHTML = CONTACTS_CONFIG.map((m) => `
+        <a class="ss-msg-btn" href="${m.href}" target="_blank" rel="noopener noreferrer">
+          <span class="ss-msg-badge ${m.cls}" aria-hidden="true">${m.badge}</span>
+          <span><span style="display:block;line-height:1.15">${m.name}</span><span style="display:block;font-size:12px;color:var(--ss-muted);font-weight:500">${m.note}</span></span>
+        </a>`).join("");
+
+      const slidesContainer = document.getElementById("camSlides");
+      const slideEls = SCENES.map((sc, idx) => {
+        const div = document.createElement("div");
+        div.className = "cam-slide" + (idx === 0 ? " is-shown" : "");
+        const img = document.createElement("img");
+        img.src = MEDIA_MAP.scenes[idx];
+        img.alt = sc.title;
+        img.decoding = "async";
+        if (idx === 0) img.fetchPriority = "high";
+        div.appendChild(img);
+        slidesContainer.appendChild(div);
+        return { div, img, focusX: sc.focusX };
+      });
+
+      const showcaseEl = document.getElementById("scnShowcase");
+      showcaseEl.innerHTML = CATALOG.slice(0, 6).map((it) => `
+        <button type="button" class="scn-work-tile" data-open-modal="gallery">
+          <img src="${MEDIA_MAP.photos[it.imgKey]}" alt="${it.name}" loading="lazy" />
+          <div class="scn-work-meta">
+            <div class="scn-work-name">${it.name.replace("Корзина ", "").replace("Детский ящик ", "").replace("Детская корзина ", "Детская ")}</div>
+            <div class="scn-work-price">${it.price}</div>
+          </div>
+        </button>`).join("");
+
+      const tlTicks = document.getElementById("camTlTicks");
+      const mobDropdown = document.getElementById("camMobDropdown");
+      const mobLabel = document.getElementById("camMobLabel");
+      SCENES.forEach((sc, idx) => {
+        const tick = document.createElement("button");
+        tick.type = "button";
+        tick.className = "cam-tl-tick" + (idx === 0 ? " is-active" : "");
+        if (idx === 0) tick.setAttribute("aria-current", "step");
+        tick.textContent = sc.label;
+        tick.addEventListener("click", (e) => { e.stopPropagation(); scrollToScene(idx); });
+        tlTicks.appendChild(tick);
+
+        const mi = document.createElement("button");
+        mi.type = "button";
+        mi.setAttribute("role", "menuitem");
+        mi.className = "cam-mob-item" + (idx === 0 ? " is-active" : "");
+        mi.innerHTML = `<span>${sc.label}</span><span style="font-family:var(--ss-font-mono);font-size:12px;color:var(--ss-muted);font-variant-numeric:tabular-nums">0${idx + 1}</span>`;
+        mi.addEventListener("click", () => { closeMobMenu(); scrollToScene(idx); });
+        mobDropdown.appendChild(mi);
+      });
+
+      document.getElementById("camTimeline").addEventListener("click", (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        scrollToRatio(Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)));
+      });
+      const mobBtn = document.getElementById("camMobBtn");
+      function closeMobMenu() { mobDropdown.classList.remove("is-open"); mobBtn.setAttribute("aria-expanded", "false"); }
+      mobBtn.addEventListener("click", (e) => { e.stopPropagation(); const open = mobDropdown.classList.toggle("is-open"); mobBtn.setAttribute("aria-expanded", String(open)); });
+      document.addEventListener("click", closeMobMenu);
+
+      const scnLayer = document.getElementById("scnLayer");
+      function splitChars(text) {
+        let k = 0;
+        return text.split(" ").map((w) => `<span class="scn-word">${Array.from(w).map((ch) => `<span class="scn-char" style="transition-delay:${k++ * 9}ms">${ch}</span>`).join("")}</span>`).join(" ");
+      }
+      const sceneEls = SCENES.map((sc, idx) => {
+        const card = document.createElement("article");
+        card.className = "scn-card";
+        if (idx > 0) {
+          card.setAttribute("aria-hidden", "true");
+          card.setAttribute("inert", "");
+        }
+        const mHtml = sc.metrics ? `<div class="scn-metrics">${sc.metrics.map((m) => `<div class="scn-flap"><span class="scn-flap-num" data-raw="${m.raw}" data-prefix="${m.prefix}" data-suffix="${m.suffix}">${m.num}</span><span class="scn-flap-lbl">${m.lbl}</span></div>`).join("")}</div>` : "";
+        const bHtml = sc.buttons.map((b) => `<button type="button" class="ss-btn ${b.primary ? "ss-btn--primary" : "ss-btn--ghost"}" ${b.action === "modal" ? `data-open-modal="${b.modal}"` : `data-scroll-lead="${b.service || ""}"`}>${b.text}</button>`).join("");
+        card.innerHTML = `<h${idx === 0 ? 1 : 2} class="scn-title">${splitChars(sc.title)}</h${idx === 0 ? 1 : 2}><div class="scn-desc-wrap"><p class="scn-desc">${sc.desc}</p></div>${mHtml}<div class="scn-actions">${bHtml}</div>`;
+        scnLayer.appendChild(card);
+        return card;
+      });
+      showcaseEl.setAttribute("aria-hidden", "true");
+      showcaseEl.setAttribute("inert", "");
+
+      function animateFlaps(card) {
+        if (reducedMotion || card.dataset.flapped === "1") return;
+        card.dataset.flapped = "1";
+        card.querySelectorAll(".scn-flap-num").forEach((el) => {
+          const target = Number(el.dataset.raw), pre = el.dataset.prefix || "", suf = el.dataset.suffix || "";
+          const start = performance.now();
+          (function step(now) {
+            const p = Math.min(1, (now - start) / 700), eased = 1 - Math.pow(1 - p, 3);
+            const val = Math.round(target * eased);
+            el.textContent = `${pre}${val >= 1000 ? val.toLocaleString("ru-RU") : val}${suf}`;
+            if (p < 1) requestAnimationFrame(step);
+          })(start);
+        });
+      }
+
+      /* 3D ЗОЛОТЫЕ БОКЕ-ОГНИ */
+      const pCanvas = document.getElementById("camParticles");
+      const pCtx = pCanvas.getContext("2d");
+      let pw = 1280, ph = 720;
+      const particles = Array.from({ length: 42 }, (_, i) => ({
+        x: (Math.random() - 0.5) * 2.2,
+        y: (Math.random() - 0.5) * 1.8,
+        z: 0.15 + Math.random() * 1.4,
+        r: 1.8 + Math.random() * 6.5,
+        phase: Math.random() * Math.PI * 2,
+        hue: i % 3 === 0 ? "255, 198, 120" : (i % 3 === 1 ? "245, 214, 152" : "230, 142, 92")
+      }));
+
+      function resizeParticles() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        pw = pCanvas.clientWidth || window.innerWidth;
+        ph = pCanvas.clientHeight || window.innerHeight;
+        pCanvas.width = Math.round(pw * dpr);
+        pCanvas.height = Math.round(ph * dpr);
+        pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeParticles();
+      window.addEventListener("resize", resizeParticles, { passive: true });
+
+      /* ЗАСТАВКА */
+      const loaderEl = document.getElementById("ssLoader");
+      const loaderPoster = document.getElementById("ssLoaderPoster");
+      const loaderFill = document.getElementById("ssLoaderFill");
+      const loaderPct = document.getElementById("ssLoaderPct");
+      const loaderTc = document.getElementById("ssLoaderTc");
+      let loaderDone = false;
+
+      const tStart = performance.now();
+      const openedMid = window.scrollY > 80;
+      const loaderDur = openedMid ? 320 : 1450;
+
+      function tickLoader(now) {
+        const p = Math.min(1, (now - tStart) / loaderDur);
+        const eased = 1 - Math.pow(1 - p, 2.2);
+        loaderPoster.style.filter = `blur(${((1 - eased) * 26).toFixed(1)}px) brightness(${(0.45 + eased * 0.55).toFixed(2)})`;
+        loaderFill.style.width = `${Math.round(eased * 100)}%`;
+        loaderPct.textContent = `${Math.round(eased * 100)}%`;
+        const fr = Math.round(eased * 504);
+        loaderTc.textContent = `00:00:${String(Math.floor(fr / 24)).padStart(2, "0")}:${String(fr % 24).padStart(2, "0")}`;
+        if (p < 1) return requestAnimationFrame(tickLoader);
+
+        loaderDone = true;
+        if (openedMid || reducedMotion) {
+          loaderEl.classList.add("ss-loader--fade");
+          sceneEls[0].classList.add("is-typed");
+          animateFlaps(sceneEls[0]);
+          setTimeout(() => {
+            loaderEl.classList.add("ss-loader--gone");
+            loaderEl.setAttribute("aria-hidden", "true");
+          }, 600);
+          return;
+        }
+        loaderEl.classList.add("ss-loader--ready");
+        setTimeout(() => {
+          loaderEl.classList.add("ss-loader--expand");
+          setTimeout(() => {
+            sceneEls[0].classList.add("is-typed");
+            animateFlaps(sceneEls[0]);
+          }, 240);
+          setTimeout(() => {
+            loaderEl.classList.add("ss-loader--fade");
+            setTimeout(() => {
+              loaderEl.classList.add("ss-loader--gone");
+              loaderEl.setAttribute("aria-hidden", "true");
+            }, 580);
+          }, 720);
+        }, 220);
+      }
+      requestAnimationFrame(tickLoader);
+
+      /* МОБИЛЬНЫЙ SAFARI --vb И MOUSE PARALLAX */
+      const camStage = document.getElementById("camStage");
+      function updateVb() {
+        const sh = camStage.getBoundingClientRect().height || window.innerHeight;
+        const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+        document.documentElement.style.setProperty("--vb", `${Math.max(0, Math.round(sh - vh))}px`);
+      }
+      updateVb();
+      window.addEventListener("resize", updateVb, { passive: true });
+      if (window.visualViewport) window.visualViewport.addEventListener("resize", updateVb, { passive: true });
+
+      let mx = 0, my = 0, smx = 0, smy = 0;
+      window.addEventListener("mousemove", (e) => {
+        if (isMobile()) return;
+        mx = (e.clientX / window.innerWidth - 0.5) * 2;
+        my = (e.clientY / window.innerHeight - 0.5) * 2;
+      }, { passive: true });
+
+      /* ГЛАВНЫЙ ЦИКЛ 60FPS */
+      const camTrack = document.getElementById("camTrack");
+      const camHeader = document.getElementById("camHeader");
+      const tlProgress = document.getElementById("camTlProgress");
+      const tlHead = document.getElementById("camTlHead");
+      const scrollHint = document.getElementById("camScrollHint");
+      const reelTab = document.getElementById("camReelTab");
+      const flareEl = document.getElementById("camFlare");
+      const contactsEl = document.getElementById("contacts");
+
+      let sy = window.scrollY;
+      let prevSy = sy;
+      let activeSceneIdx = 0;
+
+      function getSpan() { return Math.max(1, camTrack.offsetHeight - window.innerHeight); }
+      function scrollToRatio(r) { window.scrollTo({ top: camTrack.offsetTop + r * getSpan(), behavior: reducedMotion ? "auto" : "smooth" }); }
+      function scrollToScene(i) { scrollToRatio(i / (SCENES.length - 1)); }
+      function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+      function render(now) {
+        const targetY = window.scrollY;
+        sy += (targetY - sy) * (reducedMotion ? 1 : 0.13);
+        if (Math.abs(targetY - sy) < 0.2) sy = targetY;
+        const vel = (sy - prevSy) / Math.max(window.innerHeight, 600);
+        prevSy = sy;
+
+        smx += (mx - smx) * 0.06;
+        smy += (my - smy) * 0.06;
+
+        const mob = isMobile();
+        const span = getSpan();
+        const progress = Math.max(0, Math.min(1, (sy - camTrack.offsetTop) / span));
+        const scenePos = progress * (SCENES.length - 1);
+        const cur = Math.min(SCENES.length - 2, Math.floor(scenePos));
+        const u = Math.max(0, Math.min(1, scenePos - cur));
+
+        const breathe = reducedMotion ? 0 : Math.sin(now * 0.00055) * 0.008;
+        const pxMouse = mob || reducedMotion ? 0 : -smx * 14;
+        const pyMouse = mob || reducedMotion ? 0 : -smy * 9;
+
+        const t = Math.max(0, Math.min(1, (u - 0.12) / 0.76));
+        const et = easeInOutCubic(t);
+
+        const contactsTop = contactsEl.getBoundingClientRect().top;
+        const stageOnScreen = contactsTop > 0;
+
+        if (stageOnScreen) {
+          for (let i = 0; i < SCENES.length; i++) {
+            const sl = slideEls[i];
+            if (mob) sl.img.style.objectPosition = `${sl.focusX}% 50%`;
+            else sl.img.style.objectPosition = "50% 50%";
+
+            if (i === cur) {
+              const dir = SCENES[i].driftDir;
+              const sc = 1.0 + breathe + et * 0.24;
+              const tx = pxMouse - dir * et * 42;
+              const ty = pyMouse - et * 14;
+              const blur = reducedMotion ? 0 : Math.pow(et, 1.5) * 12;
+              const op = 1 - Math.max(0, (et - 0.35) / 0.65);
+
+              sl.div.classList.add("is-shown");
+              sl.div.style.zIndex = "2";
+              sl.div.style.opacity = op.toFixed(3);
+              sl.div.style.clipPath = "none";
+              sl.div.style.filter = blur > 0.2 ? `blur(${blur.toFixed(1)}px) brightness(${(1 + et * 0.12).toFixed(2)})` : "none";
+              sl.div.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+            } else if (i === cur + 1 && t > 0.001) {
+              const dir = SCENES[i].driftDir;
+              const rev = 1 - et;
+              const sc = 0.91 + et * 0.09 + breathe;
+              const tx = pxMouse + dir * rev * 34;
+              const ty = pyMouse + rev * 12;
+              const blur = reducedMotion ? 0 : Math.pow(rev, 1.4) * 10;
+              const irisRadius = 18 + et * 112;
+              const op = Math.min(1, et * 1.45);
+
+              sl.div.classList.add("is-shown");
+              sl.div.style.zIndex = "3";
+              sl.div.style.opacity = op.toFixed(3);
+              sl.div.style.clipPath = reducedMotion ? "none" : `circle(${irisRadius.toFixed(1)}% at 56% 50%)`;
+              sl.div.style.filter = blur > 0.2 ? `blur(${blur.toFixed(1)}px)` : "none";
+              sl.div.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+            } else {
+              sl.div.classList.remove("is-shown");
+              sl.div.style.opacity = "0";
+            }
+          }
+
+          const flareBell = Math.sin(Math.PI * t);
+          const flareOp = reducedMotion ? 0 : Math.pow(flareBell, 1.8) * 0.62;
+          flareEl.style.opacity = flareOp.toFixed(3);
+          if (flareOp > 0.01) {
+            const fx = (t - 0.5) * 16;
+            flareEl.style.transform = `translate3d(${fx.toFixed(1)}%, 0, 0) scale(${(1 + flareBell * 0.12).toFixed(3)})`;
+          }
+
+          if (!reducedMotion) {
+            pCtx.clearRect(0, 0, pw, ph);
+            const speedZ = vel * 1.85 + 0.0007;
+            const cx = pw * 0.56, cy = ph * 0.5;
+            for (let i = 0; i < particles.length; i++) {
+              const pt = particles[i];
+              pt.z -= speedZ * (0.65 + (i % 5) * 0.18);
+              if (pt.z < 0.08) { pt.z = 1.45; pt.x = (Math.random() - 0.5) * 2.2; pt.y = (Math.random() - 0.5) * 1.8; }
+              if (pt.z > 1.55) { pt.z = 0.12; pt.x = (Math.random() - 0.5) * 2.2; pt.y = (Math.random() - 0.5) * 1.8; }
+              const invZ = 1 / pt.z;
+              const sx = cx + pt.x * pw * 0.44 * invZ - smx * 26 * invZ;
+              const syP = cy + pt.y * ph * 0.44 * invZ - smy * 16 * invZ;
+              if (sx < -40 || sx > pw + 40 || syP < -40 || syP > ph + 40) continue;
+              const rad = pt.r * invZ * (0.7 + flareBell * 0.4);
+              const twinkle = 0.55 + 0.45 * Math.sin(now * 0.0018 + pt.phase);
+              const alpha = Math.min(0.62, (1.55 - pt.z) * 0.32 * twinkle * (0.75 + Math.min(1.5, Math.abs(vel) * 14)));
+              const grad = pCtx.createRadialGradient(sx, syP, 0, sx, syP, rad * 2.4);
+              grad.addColorStop(0, `rgba(${pt.hue}, ${alpha.toFixed(3)})`);
+              grad.addColorStop(0.45, `rgba(${pt.hue}, ${(alpha * 0.35).toFixed(3)})`);
+              grad.addColorStop(1, `rgba(${pt.hue}, 0)`);
+              pCtx.fillStyle = grad;
+              pCtx.beginPath();
+              pCtx.arc(sx, syP, rad * 2.4, 0, Math.PI * 2);
+              pCtx.fill();
+            }
+          }
+        }
+
+        const pctStr = `${(progress * 100).toFixed(2)}%`;
+        tlProgress.style.width = pctStr;
+        tlHead.style.left = pctStr;
+
+        const nearIdx = Math.round(scenePos);
+        if (nearIdx !== activeSceneIdx) {
+          activeSceneIdx = nearIdx;
+          tlTicks.querySelectorAll(".cam-tl-tick").forEach((el, i) => {
+            const active = i === activeSceneIdx;
+            el.classList.toggle("is-active", active);
+            if (active) el.setAttribute("aria-current", "step");
+            else el.removeAttribute("aria-current");
+          });
+          mobDropdown.querySelectorAll(".cam-mob-item").forEach((el, i) => el.classList.toggle("is-active", i === activeSceneIdx));
+          mobLabel.textContent = SCENES[activeSceneIdx].label;
+        }
+
+        scrollHint.classList.toggle("is-hidden", scenePos > 0.15);
+        camHeader.classList.toggle("cam-header--solid", contactsTop < 96);
+        reelTab.classList.toggle("is-hidden", contactsTop < window.innerHeight * 0.72 || nearIdx === SCENES.length - 1);
+
+        for (let i = 0; i < SCENES.length; i++) {
+          const el = sceneEls[i];
+          const dist = scenePos - i;
+          const absD = Math.abs(dist);
+          let op = 0;
+          if (absD < 0.42) op = absD < 0.16 ? 1 : 1 - (absD - 0.16) / 0.26;
+
+          if (op > 0.01) {
+            el.classList.add("is-visible");
+            el.removeAttribute("aria-hidden");
+            el.removeAttribute("inert");
+            el.style.opacity = op.toFixed(3);
+            if (absD < 0.25 && (loaderDone || i > 0)) {
+              el.classList.add("is-typed");
+              animateFlaps(el);
+            }
+            if (!mob && !reducedMotion) {
+              const sc = 1 + dist * 0.15;
+              const dx = -smx * 5 - dist * SCENES[i].driftDir * 28;
+              const dy = -smy * 4 + dist * 22;
+              const blur = absD > 0.22 ? ((absD - 0.22) / 0.2) * 5 : 0;
+              el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${Math.max(0.88, Math.min(1.16, sc)).toFixed(4)})`;
+              el.style.filter = blur > 0.2 ? `blur(${blur.toFixed(1)}px)` : "none";
+            } else {
+              el.style.transform = "none";
+              el.style.filter = "none";
+            }
+          } else {
+            el.classList.remove("is-visible");
+            el.setAttribute("aria-hidden", "true");
+            el.setAttribute("inert", "");
+            el.style.opacity = "0";
+          }
+        }
+
+        const dShow = scenePos - (SCENES.length - 1);
+        const opShow = Math.abs(dShow) < 0.46 ? Math.min(1, 1 - Math.max(0, Math.abs(dShow) - 0.18) / 0.28) : 0;
+        if (opShow > 0.01) {
+          showcaseEl.classList.add("is-visible");
+          showcaseEl.removeAttribute("aria-hidden");
+          showcaseEl.removeAttribute("inert");
+          showcaseEl.style.opacity = opShow.toFixed(3);
+          if (!mob && !reducedMotion) {
+            const shiftY = -50 + dShow * 14;
+            const scS = 0.94 + opShow * 0.06;
+            showcaseEl.style.transform = `translate3d(${(-smx * 8).toFixed(1)}px, ${shiftY.toFixed(1)}%, 0) scale(${scS.toFixed(4)})`;
+          }
+        } else {
+          showcaseEl.classList.remove("is-visible");
+          showcaseEl.setAttribute("aria-hidden", "true");
+          showcaseEl.setAttribute("inert", "");
+          showcaseEl.style.opacity = "0";
+        }
+
+        requestAnimationFrame(render);
+      }
+      requestAnimationFrame(render);
+
+      /* СТЕКЛЯННЫЕ ПАНЕЛИ С УПРАВЛЕНИЕМ ФОКУСОМ */
+      const drawer = document.getElementById("ssDrawer"), backdrop = document.getElementById("ssDrawerBackdrop");
+      const drawerTitle = document.getElementById("ssDrawerTitle");
+      const drawerBody = document.getElementById("ssDrawerBody"), drawerFoot = document.getElementById("ssDrawerFoot");
+      const drawerCta = document.getElementById("ssDrawerCta"), drawerClose = document.getElementById("ssDrawerClose");
+      let currentModalId = null;
+      let lastTriggerEl = null;
+
+      function openModal(id, pushHistory = true, triggerEl = null) {
+        const cfg = MODALS[id]; if (!cfg) return;
+        currentModalId = id;
+        lastTriggerEl = triggerEl || document.activeElement;
+        drawerTitle.textContent = cfg.title;
+        drawerBody.innerHTML = cfg.html(); drawerBody.scrollTop = 0;
+        drawerFoot.style.display = cfg.service ? "flex" : "none";
+        drawerCta.dataset.service = cfg.service || "";
+        drawerBody.querySelectorAll("[data-pick-service]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const picked = b.getAttribute("data-pick-service");
+            closeModal();
+            goToLead("Съедобная подарочная корзина", `Интересует: ${picked}`);
+          });
+        });
+        document.documentElement.classList.add("ss-modal-open");
+        backdrop.classList.add("is-open"); drawer.classList.add("is-open");
+        backdrop.setAttribute("aria-hidden", "false");
+        drawer.setAttribute("aria-hidden", "false");
+        drawer.removeAttribute("inert");
+        setTimeout(() => drawerClose.focus({ preventScroll: true }), 80);
+
+        if (pushHistory && window.location.protocol !== "about:") {
+          try {
+            const url = new URL(window.location.href);
+            url.searchParams.set("m", id);
+            window.history.pushState({ modal: id }, "", url.toString());
+          } catch (_) {}
+        }
+      }
+
+      function closeModal(fromPop = false) {
+        if (!currentModalId) return;
+        currentModalId = null;
+        document.documentElement.classList.remove("ss-modal-open");
+        backdrop.classList.remove("is-open"); drawer.classList.remove("is-open");
+        backdrop.setAttribute("aria-hidden", "true");
+        drawer.setAttribute("aria-hidden", "true");
+        drawer.setAttribute("inert", "");
+        if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+          lastTriggerEl.focus({ preventScroll: true });
+        }
+        if (!fromPop && window.location.protocol !== "about:") {
+          try {
+            const url = new URL(window.location.href);
+            if (url.searchParams.has("m")) { url.searchParams.delete("m"); window.history.replaceState({}, "", url.toString()); }
+          } catch (_) {}
+        }
+      }
+
+      drawerClose.addEventListener("click", () => closeModal());
+      backdrop.addEventListener("click", () => closeModal());
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && currentModalId) closeModal(); });
+      window.addEventListener("popstate", () => {
+        try {
+          const m = new URL(window.location.href).searchParams.get("m");
+          if (m && MODALS[m]) openModal(m, false); else closeModal(true);
+        } catch (_) {}
+      });
+      drawerCta.addEventListener("click", () => { const s = drawerCta.dataset.service; closeModal(); goToLead(s); });
+
+      document.addEventListener("click", (e) => {
+        const mb = e.target.closest("[data-open-modal]");
+        if (mb) { e.preventDefault(); return openModal(mb.getAttribute("data-open-modal"), true, mb); }
+        const lb = e.target.closest("[data-scroll-lead]");
+        if (lb) { e.preventDefault(); goToLead(lb.getAttribute("data-scroll-lead")); }
+      });
+      document.getElementById("ssLogoLink").addEventListener("click", (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }); });
+
+      function goToLead(service, commentPrefill) {
+        const sel = document.getElementById("fService");
+        if (service && sel) { for (const o of sel.options) if (o.value === service) { sel.value = service; break; } }
+        if (commentPrefill) { const cm = document.getElementById("fComment"); if (cm && !cm.value.trim()) cm.value = commentPrefill; }
+        contactsEl.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+      }
+
+      /* ФОРМА ЗАЯВКИ */
+      const form = document.getElementById("ssLeadForm"), formStatus = document.getElementById("ssFormStatus"), submitBtn = document.getElementById("ssFormSubmit");
+      form.querySelectorAll("input, textarea").forEach((inp) => {
+        inp.addEventListener("input", () => inp.removeAttribute("aria-invalid"));
+      });
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        formStatus.className = "ss-form-status"; formStatus.textContent = "";
+        const payload = {
+          name: form.name.value.trim(), contact: form.contact.value.trim(),
+          service: form.service.value, occasion: form.occasion.value.trim(),
+          comment: form.comment.value.trim(), nick: form.nick.value, consent: form.consent.checked
+        };
+        if (payload.name.length < 2) {
+          form.name.setAttribute("aria-invalid", "true");
+          form.name.focus();
+          formStatus.className = "ss-form-status is-err";
+          formStatus.textContent = "Укажите, пожалуйста, ваше имя (минимум 2 буквы).";
+          return;
+        }
+        if (payload.contact.length < 4) {
+          form.contact.setAttribute("aria-invalid", "true");
+          form.contact.focus();
+          formStatus.className = "ss-form-status is-err";
+          formStatus.textContent = "Укажите телефон, Telegram или MAX, чтобы мы смогли с вами связаться.";
+          return;
+        }
+        if (!payload.consent) {
+          form.consent.focus();
+          formStatus.className = "ss-form-status is-err";
+          formStatus.textContent = "Поставьте галочку согласия на обработку персональных данных (152-ФЗ).";
+          return;
+        }
+
+        if (MEDIA_MAP.demoForm) {
+          formStatus.className = "ss-form-status is-ok";
+          formStatus.textContent = "Заявка принята (режим превью)! В боевой версии она сразу пишется в файл и улетает в Telegram и на почту. Ответим за 15 минут.";
+          form.reset();
+          return;
+        }
+        submitBtn.disabled = true; submitBtn.textContent = "Отправляем...";
+        try {
+          const res = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.ok) throw new Error(data.error || "Не удалось отправить заявку.");
+          formStatus.className = "ss-form-status is-ok";
+          formStatus.textContent = data.message || "Заявка принята! Ответим в течение 15 минут.";
+          form.reset();
+        } catch (err) {
+          formStatus.className = "ss-form-status is-err";
+          formStatus.textContent = err.message || "Ошибка сети. Напишите нам напрямую в Telegram.";
+        } finally {
+          submitBtn.disabled = false; submitBtn.textContent = "Отправить заявку";
+        }
+      });
+
+      try {
+        const initM = new URL(window.location.href).searchParams.get("m");
+        if (initM && MODALS[initM]) openModal(initM, false);
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>
