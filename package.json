@@ -1,0 +1,9 @@
+{
+  "name": "studio-surprizov",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Сайт-пролёт для мастерской подарков «Студия сюрпризов» (Москва)",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
